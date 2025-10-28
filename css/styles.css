@@ -1,0 +1,150 @@
+@import url('reset.css');
+@import url('normalize.css');
+
+@import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap');
+
+.kaushan-script-regular {
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.julius-sans-one-regular {
+  font-family: "Julius Sans One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Custom Styles -> se crean los estilos en CSS y llamar en JS
+   ========================================================================== */
+
+   /* al hacer grid y no flex, es mejor porque no requiere tanto encapsulamiento para trabajar con JS */
+
+   /* al hacer grid, no tienes que tener columnas pares para centrar, puedes usar align-items: center; justify-self: center; */
+
+   html{
+      font-family: "Julius Sans One", sans-serif;
+      font-weight: 400;
+    font-style: normal;
+    filter: sepia(0.2);
+   }
+
+   body {
+    font-family: 'Julius Sans One', sans-serif;
+    background-color: #e9e9e9;
+    background-image: url('../img/fondo.avif');
+    background-size: cover;
+    background-position: center;
+    color: #5c5c5c;
+
+    /* El hijo <form> que vamos a crear con JS */
+    display:flex;
+    justify-content: center;
+    align-items: start;
+    height: 100vh;
+}
+
+.formulario {
+    width: 50vw; 
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: 0.5fr 1.25fr 1.25fr;
+
+    & .formulario__titulo{
+        font-size: 3.13rem;
+        font-weight: lighter;
+        text-decoration: underline;
+
+        grid-column: 1/4;
+        text-align: center;
+        margin-bottom: 20px;
+        color: black;
+
+        &::before{
+            content: "🔠";
+            font-size: 0.8em;
+        }
+        &::after{
+            content:" v1.0";
+            margin-left: 15px;
+            /* para q nose vaya por abajo */
+            display: inline-block; 
+            border-radius: 5px;
+            padding: 5px;
+            color: white;
+            background-color: rgb(167, 135, 121);;
+            font-size: 1.25rem;
+        }
+    }
+    & .formulario__label{
+        font-size: 1.25rem;
+        align-self: center;
+        padding-right: 10px;;
+    }
+    & .formulario__input{
+       font-size: 1.25rem;
+       padding: 10px 0px 10px 10px;
+       width: fit-content;
+       border-radius: 5px;;
+
+       grid-column: 2/3;
+       grid-row: 2/3;
+    }
+    & .formulario__boton{
+        font-size: 1rem;
+        cursor: pointer;
+        border-radius: 5px;
+        padding: 0 10px;
+        color: white;
+        background-color: rgb(164, 79, 40);
+            
+        grid-row: 2/4;
+        grid-column: 3/4;
+    }
+    & .formulario__textarea{
+        font-size: 1.5rem;
+        width: 100%;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        padding: 20px;
+        line-height: 2.5rem;
+        border-radius: 30px;
+        background-color: rgb(223, 194, 183);
+            
+        grid-column: 1/4;
+        grid-row: 4/5;
+            
+        field-sizing: content; /* NUEVO EN CSS - para que se ajuste automaticamente al contenido, no es necesario poner height , y sirve con la <textarea>*/
+
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-style: normal;
+}
+            
+& .formulario__boton-copiar{
+    font-size: 1.25rem;
+    grid-column: 2/3;;
+    grid-row: 5/6;
+    padding: 10px;
+    cursor: pointer;
+    background-color: cadetblue;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    
+    }
+}
+
+
+
+ /* unica manera de escribir algo de contenido, solo puede estar en etiquetas con hijos, que cierren, porque en medio se puede meter un hijo, no en img, no en input. UN BEFORE Y UN AFTER SIEMPRE TIENE QUE TENER CONTENT */
+
+ .formulario__titulo::before{
+    content: "🔠";
+    font-size: 0.8em;
+ }
+
+
+
